@@ -1,0 +1,376 @@
+<!-- Header Section -->
+<section class="header-section">
+  <div class="container">
+    <div class="header-content">
+      <mat-icon class="section-icon">healing</mat-icon>
+      <h1>Tratamiento de la Tuberculosis</h1>
+      <p>Esquemas terapéuticos, medicamentos y seguimiento de pacientes</p>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section class="main-content">
+  <div class="container">
+    <mat-tab-group class="content-tabs" animationDuration="300ms">
+      
+      <!-- Tab: Esquemas de Tratamiento -->
+      <mat-tab label="Esquemas Terapéuticos">
+        <div class="tab-content">
+          <h2>Tratamiento de Primera Línea</h2>
+          
+          <!-- Esquema Principal -->
+          <mat-card class="treatment-scheme-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>medical_services</mat-icon>
+                {{ esquemasTratamiento.primera.nombre }}
+              </mat-card-title>
+              <mat-card-subtitle>Duración: {{ esquemasTratamiento.primera.duracion }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="scheme-phases">
+                @for (fase of esquemasTratamiento.primera.fases; track fase.fase) {
+                  <div class="phase-card">
+                    <h3>Fase {{ fase.fase }}</h3>
+                    <div class="phase-info">
+                      <div class="info-item">
+                        <span class="label">Duración:</span>
+                        <span class="value">{{ fase.duracion }}</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="label">Dosis:</span>
+                        <span class="value">{{ fase.dosis }}</span>
+                      </div>
+                    </div>
+                    <div class="medications">
+                      <h4>Medicamentos:</h4>
+                      <div class="med-list">
+                        @for (med of fase.medicamentos; track med) {
+                          <span class="med-badge">{{ med }}</span>
+                        }
+                      </div>
+                    </div>
+                    <p class="objective"><strong>Objetivo:</strong> {{ fase.objetivo }}</p>
+                  </div>
+                }
+              </div>
+              
+              <div class="scheme-summary">
+                <div class="summary-item">
+                  <mat-icon>trending_up</mat-icon>
+                  <div>
+                    <strong>Eficacia:</strong> {{ esquemasTratamiento.primera.eficacia }}
+                  </div>
+                </div>
+                <div class="summary-item">
+                  <mat-icon>assignment</mat-icon>
+                  <div>
+                    <strong>Indicaciones:</strong>
+                    <ul>
+                      @for (indicacion of esquemasTratamiento.primera.indicaciones; track indicacion) {
+                        <li>{{ indicacion }}</li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Tratamiento Pediátrico -->
+          <h3>Tratamiento Pediátrico</h3>
+          <div class="pediatric-schemes">
+            @for (grupo of esquemasPediatricos; track grupo.grupo) {
+              <mat-card class="pediatric-card">
+                <mat-card-header>
+                  <mat-card-title>{{ grupo.grupo }}</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="pediatric-info">
+                    <p><strong>Esquema:</strong> {{ grupo.esquema }}</p>
+                    <p><strong>Dosis:</strong> {{ grupo.dosis }}</p>
+                    <p><strong>Consideraciones:</strong> {{ grupo.consideraciones }}</p>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Tab: Medicamentos -->
+      <mat-tab label="Medicamentos">
+        <div class="tab-content">
+          <h2>Fármacos de Primera Línea</h2>
+          
+          <div class="medications-grid">
+            @for (med of farmacosPrimeraLinea; track med.nombre) {
+              <mat-card class="medication-card">
+                <mat-card-header>
+                  <mat-card-title>{{ med.nombre }}</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  
+                  <div class="med-section">
+                    <h4><mat-icon>science</mat-icon> Mecanismo de Acción</h4>
+                    <p>{{ med.mecanismo }}</p>
+                  </div>
+
+                  <div class="med-section">
+                    <h4><mat-icon>medication</mat-icon> Dosis</h4>
+                    <p>{{ med.dosis }}</p>
+                  </div>
+
+                  <div class="med-section">
+                    <h4><mat-icon>warning</mat-icon> Efectos Adversos</h4>
+                    <ul>
+                      @for (efecto of med.efectosAdversos; track efecto) {
+                        <li>{{ efecto }}</li>
+                      }
+                    </ul>
+                  </div>
+
+                  <div class="med-section">
+                    <h4><mat-icon>block</mat-icon> Contraindicaciones</h4>
+                    <ul>
+                      @for (contraindicacion of med.contraindicaciones; track contraindicacion) {
+                        <li>{{ contraindicacion }}</li>
+                      }
+                    </ul>
+                  </div>
+
+                  <div class="med-section">
+                    <h4><mat-icon>monitor_heart</mat-icon> Monitoreo</h4>
+                    <ul>
+                      @for (monitor of med.monitoreo; track monitor) {
+                        <li>{{ monitor }}</li>
+                      }
+                    </ul>
+                  </div>
+
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Tab: Resistencia -->
+      <mat-tab label="TB Resistente">
+        <div class="tab-content">
+          <h2>Tuberculosis Farmacorresistente</h2>
+          
+          <div class="resistance-types">
+            @for (tipo of [
+              {key: 'monoresistencia', data: resistenciaTB.monoresistencia, color: 'primary'},
+              {key: 'polirresistencia', data: resistenciaTB.polirresistencia, color: 'accent'},
+              {key: 'mdr', data: resistenciaTB.mdr, color: 'warn'},
+              {key: 'xdr', data: resistenciaTB.xdr, color: 'warn'}
+            ]; track tipo.key) {
+              <mat-card class="resistance-card" [ngClass]="tipo.color + '-card'">
+                <mat-card-header>
+                  <mat-card-title>
+                    @switch (tipo.key) {
+                      @case ('monoresistencia') { Monoresistencia }
+                      @case ('polirresistencia') { Polirresistencia }
+                      @case ('mdr') { TB-MDR }
+                      @case ('xdr') { TB-XDR }
+                    }
+                  </mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <p><strong>Definición:</strong> {{ tipo.data.definicion }}</p>
+                  <p><strong>Frecuencia:</strong> {{ tipo.data.frecuencia }}</p>
+                  <p><strong>Tratamiento:</strong> {{ tipo.data.tratamiento }}</p>
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+
+          <!-- Efectos Adversos por Sistema -->
+          <h3>Efectos Adversos por Sistema</h3>
+          <div class="adverse-effects">
+            
+            <mat-card class="adverse-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>local_hospital</mat-icon>
+                  Hepatotóxicos
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="drug-list">
+                  @for (drug of efectosAdversos.hepatotoxicos; track drug) {
+                    <span class="drug-badge">{{ drug }}</span>
+                  }
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <mat-card class="adverse-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>visibility</mat-icon>
+                  Oftálmicos
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="drug-list">
+                  @for (drug of efectosAdversos.oftalmicos; track drug) {
+                    <span class="drug-badge">{{ drug }}</span>
+                  }
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <mat-card class="adverse-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>hearing</mat-icon>
+                  Otológicos
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="drug-list">
+                  @for (drug of efectosAdversos.otologicos; track drug) {
+                    <span class="drug-badge">{{ drug }}</span>
+                  }
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <mat-card class="adverse-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>restaurant</mat-icon>
+                  Gastrointestinales
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="drug-list">
+                  @for (drug of efectosAdversos.gastrointestinales; track drug) {
+                    <span class="drug-badge">{{ drug }}</span>
+                  }
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <mat-card class="adverse-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>psychology</mat-icon>
+                  Neurológicos
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="drug-list">
+                  @for (drug of efectosAdversos.neurologicos; track drug) {
+                    <span class="drug-badge">{{ drug }}</span>
+                  }
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Tab: Seguimiento -->
+      <mat-tab label="Seguimiento">
+        <div class="tab-content">
+          <h2>Control y Seguimiento del Tratamiento</h2>
+          
+          <!-- Timeline de Seguimiento -->
+          <div class="follow-up-timeline">
+            @for (control of seguimientoTratamientoProtocolo; track control.tiempo) {
+              <div class="timeline-item">
+                <div class="timeline-marker">
+                  <mat-icon>schedule</mat-icon>
+                </div>
+                <div class="timeline-content">
+                  <h3>{{ control.tiempo }}</h3>
+                  <p class="frequency">{{ control.frecuencia }}</p>
+                  <div class="evaluations">
+                    <h4>Evaluaciones:</h4>
+                    <ul>
+                      @for (eval of control.evaluaciones; track eval) {
+                        <li>{{ eval }}</li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Adherencia al Tratamiento -->
+          <h3>Adherencia al Tratamiento</h3>
+          <div class="adherence-section">
+            <div class="adherence-grid">
+              <mat-card class="adherence-card">
+                <mat-card-header>
+                  <mat-card-title>
+                    <mat-icon>error_outline</mat-icon>
+                    Factores que Afectan la Adherencia
+                  </mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <ul class="factor-list">
+                    @for (factor of adherencia.factores; track factor) {
+                      <li>{{ factor }}</li>
+                    }
+                  </ul>
+                </mat-card-content>
+              </mat-card>
+
+              <mat-card class="adherence-card">
+                <mat-card-header>
+                  <mat-card-title>
+                    <mat-icon>check_circle</mat-icon>
+                    Estrategias para Mejorar Adherencia
+                  </mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <ul class="strategy-list">
+                    @for (estrategia of adherencia.estrategias; track estrategia) {
+                      <li>{{ estrategia }}</li>
+                    }
+                  </ul>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+
+          <!-- DOTS -->
+          <mat-card class="dots-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>visibility</mat-icon>
+                DOTS - Tratamiento Directamente Observado
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>
+                El DOTS es una estrategia clave para asegurar la adherencia al tratamiento y prevenir 
+                la aparición de resistencia. Incluye observación directa de la toma de medicamentos, 
+                apoyo al paciente y seguimiento estrecho.
+              </p>
+              <div class="dots-benefits">
+                <h4>Beneficios del DOTS:</h4>
+                <ul>
+                  <li>Mejora significativa de las tasas de curación</li>
+                  <li>Reducción del abandono del tratamiento</li>
+                  <li>Prevención de resistencia antimicrobiana</li>
+                  <li>Detección temprana de efectos adversos</li>
+                  <li>Apoyo psicosocial al paciente</li>
+                </ul>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </div>
+</section>

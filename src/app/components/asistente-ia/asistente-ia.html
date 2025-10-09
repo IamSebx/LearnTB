@@ -1,0 +1,69 @@
+<!-- Header Section -->
+<section class="header-section">
+  <div class="container">
+    <div class="header-content">
+      <mat-icon class="section-icon">chat</mat-icon>
+      <h1>Asistente de Tuberculosis con IA</h1>
+      <p>Chatbot especializado para resolver dudas médicas sobre tuberculosis</p>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section class="main-content">
+  <div class="container">
+    
+    <!-- Información del Chatbot -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>smart_toy</mat-icon>
+          Asistente Médico Especializado
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Este asistente de inteligencia artificial está especializado en tuberculosis y puede ayudarte con:</p>
+        <div class="features-grid">
+          <div class="feature-item">
+            <mat-icon>medical_information</mat-icon>
+            <span>Consultas sobre diagnóstico</span>
+          </div>
+          <div class="feature-item">
+            <mat-icon>medication</mat-icon>
+            <span>Protocolos de tratamiento</span>
+          </div>
+          <div class="feature-item">
+            <mat-icon>quiz</mat-icon>
+            <span>Interpretación de estudios</span>
+          </div>
+          <div class="feature-item">
+            <mat-icon>health_and_safety</mat-icon>
+            <span>Medidas preventivas</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Chatbot Iframe Container -->
+    <div class="chatbot-container">
+      @if (!isLoaded) {
+        <div class="loading-container">
+          <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+          <p>Cargando asistente de tuberculosis...</p>
+          <p class="loading-text">Inicializando IA especializada</p>
+        </div>
+      } @else {
+        <div class="iframe-wrapper">
+          <iframe 
+            [src]="chatbotUrl" 
+            class="chatbot-iframe"
+            frameborder="0"
+            scrolling="yes"
+            allowfullscreen>
+          </iframe>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

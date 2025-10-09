@@ -1,0 +1,113 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-title">LearnTB</h1>
+      <h2 class="hero-subtitle">Plataforma de Apoyo con Inteligencia Artificial</h2>
+      <p class="hero-description">
+        Plataforma educativa integral que utiliza tecnología de Inteligencia Artificial como herramienta de apoyo
+        para el aprendizaje y diagnóstico de tuberculosis en profesionales de la salud.
+      </p>
+      <div class="hero-buttons">
+        <button mat-raised-button color="primary" routerLink="/diagnostico" class="cta-button">
+          <mat-icon>psychology</mat-icon>
+          Probar Diagnóstico IA
+        </button>
+        <button mat-stroked-button color="primary" routerLink="/conceptos-basicos" class="secondary-button">
+          <mat-icon>school</mat-icon>
+          Aprender Conceptos
+        </button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="medical-icon-container">
+        <mat-icon class="large-icon">medical_services</mat-icon>
+        <div class="icon-overlay">
+          <mat-icon>psychology</mat-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+  <div class="container">
+    <h3>Explora Nuestras Secciones Educativas</h3>
+    <div class="features-grid">
+      @for (feature of features; track feature.title) {
+        <mat-card class="feature-card" [routerLink]="feature.route">
+          <mat-card-header>
+            <div class="feature-icon">
+              <mat-icon>{{ feature.icon }}</mat-icon>
+            </div>
+            <mat-card-title>{{ feature.title }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ feature.description }}</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-button color="primary">
+              Explorar
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <h3>Sobre la Aplicación</h3>
+        <p>
+          LearnTB es una plataforma de apoyo educativa que integra Inteligencia Artificial para asistir 
+          en el aprendizaje y diagnóstico de tuberculosis. Combina tecnología avanzada con contenido 
+          médico especializado para profesionales y estudiantes de ciencias de la salud.
+        </p>
+        <div class="key-points">
+          <div class="point">
+            <mat-icon>check_circle</mat-icon>
+            <span>Herramienta de apoyo diagnóstico con IA especializada</span>
+          </div>
+          <div class="point">
+            <mat-icon>check_circle</mat-icon>
+            <span>Contenido educativo basado en evidencia científica</span>
+          </div>
+          <div class="point">
+            <mat-icon>check_circle</mat-icon>
+            <span>Interfaz intuitiva para profesionales de la salud</span>
+          </div>
+          <div class="point">
+            <mat-icon>check_circle</mat-icon>
+            <span>Información actualizada sobre protocolos médicos</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="medical-grid">
+          <div class="grid-item">
+            <mat-icon>biotech</mat-icon>
+            <span>Investigación</span>
+          </div>
+          <div class="grid-item">
+            <mat-icon>medical_information</mat-icon>
+            <span>Educación</span>
+          </div>
+          <div class="grid-item">
+            <mat-icon>psychology</mat-icon>
+            <span>IA Médica</span>
+          </div>
+          <div class="grid-item">
+            <mat-icon>health_and_safety</mat-icon>
+            <span>Salud Pública</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

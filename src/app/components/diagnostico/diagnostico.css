@@ -1,0 +1,445 @@
+/* Header Section */
+.header-section {
+  background: linear-gradient(135deg, #6a1b9a 0%, #9c27b0 100%);
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+}
+
+.header-section h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.header-section p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Main Content */
+.main-content {
+  padding: 40px 0;
+  background: #f8f9fa;
+}
+
+.content-tabs {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+
+.tab-content {
+  padding: 32px;
+}
+
+.tab-content h2 {
+  color: #333;
+  margin-bottom: 32px;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* Diagnostic Interface */
+.diagnostic-interface {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.instructions-card,
+.gradio-card {
+  border-radius: 12px;
+}
+
+.instructions-card mat-card-title,
+.gradio-card mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  font-weight: 600;
+}
+
+.warning-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff3e0;
+  border: 1px solid #ffb74d;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.warning-box mat-icon {
+  color: #f57c00;
+}
+
+.warning-box span {
+  color: #e65100;
+}
+
+/* Gradio Interface */
+.gradio-container {
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gradio-placeholder {
+  text-align: center;
+  padding: 60px 40px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 2px dashed #ddd;
+}
+
+.gradio-placeholder .large-icon {
+  font-size: 80px;
+  width: 80px;
+  height: 80px;
+  color: #9c27b0;
+  margin-bottom: 20px;
+}
+
+.gradio-placeholder h3 {
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.gradio-placeholder p {
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.tech-info {
+  font-style: italic;
+  color: #888;
+  font-size: 0.9rem;
+  margin: 16px 0;
+}
+
+.gradio-iframe {
+  width: 100%;
+  height: 600px;
+  border: none;
+  border-radius: 8px;
+}
+
+/* Loading */
+.loading-container {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.loading-spinner {
+  margin-bottom: 20px;
+}
+
+.loading-spinner mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #9c27b0;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: #666;
+  font-style: italic;
+}
+
+/* Diagnostic Stepper */
+.diagnostic-stepper {
+  background: transparent;
+}
+
+.step-content {
+  padding: 20px 0;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.step-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: #9c27b0;
+}
+
+.step-header h3 {
+  color: #333;
+  margin: 0;
+  font-weight: 600;
+}
+
+.step-description {
+  color: #666;
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+
+.step-details {
+  list-style: none;
+  padding: 0;
+}
+
+.step-details li {
+  padding: 8px 0;
+  color: #555;
+  position: relative;
+  padding-left: 20px;
+}
+
+.step-details li::before {
+  content: "→";
+  color: #9c27b0;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Clinical Considerations */
+.clinical-considerations {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.consideration-card {
+  border-radius: 12px;
+}
+
+.consideration-card mat-card-title {
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+.consideration-list {
+  list-style: none;
+  padding: 0;
+}
+
+.consideration-list li {
+  padding: 8px 0;
+  color: #555;
+  position: relative;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+.consideration-list li::before {
+  content: "•";
+  color: #d32f2f;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Accuracy Card */
+.accuracy-card {
+  border-radius: 12px;
+  border-left: 4px solid #4caf50;
+}
+
+.accuracy-card mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  font-weight: 600;
+}
+
+.accuracy-card mat-card-title mat-icon {
+  color: #4caf50;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.metric-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.metric-label {
+  font-weight: 600;
+  color: #333;
+}
+
+.metric-value {
+  color: #4caf50;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.metrics-note {
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Examples Grid */
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.example-card {
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.example-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.example-card mat-card-title {
+  color: #333;
+  font-weight: 600;
+}
+
+.example-card mat-card-subtitle {
+  color: #9c27b0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.example-description {
+  color: #666;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.characteristics h4 {
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.characteristics ul {
+  list-style: none;
+  padding: 0;
+}
+
+.characteristics li {
+  padding: 4px 0;
+  color: #555;
+  position: relative;
+  padding-left: 16px;
+}
+
+.characteristics li::before {
+  content: "✓";
+  color: #4caf50;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-section {
+    padding: 40px 0;
+  }
+  
+  .header-section h1 {
+    font-size: 2rem;
+  }
+  
+  .tab-content {
+    padding: 20px;
+  }
+  
+  .section-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .examples-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estilos para Gradio Iframe */
+.gradio-container {
+  width: 100%;
+  max-width: 100%;
+}
+
+.gradio-info {
+  background: #e3f2fd;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border-left: 4px solid #1976d2;
+}
+
+.gradio-info p {
+  margin: 4px 0;
+  color: #1565c0;
+}
+
+.gradio-iframe {
+  width: 100%;
+  height: 600px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+
+@media (max-width: 768px) {
+  .gradio-iframe {
+    height: 500px;
+  }
+}

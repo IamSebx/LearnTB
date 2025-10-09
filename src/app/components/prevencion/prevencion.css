@@ -1,0 +1,582 @@
+/* Header Section */
+.header-section {
+  background: linear-gradient(135deg, #00796b 0%, #26a69a 100%);
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+}
+
+.header-section h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.header-section p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Main Content */
+.main-content {
+  padding: 40px 0;
+  background: #f8f9fa;
+}
+
+.content-tabs {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+
+.tab-content {
+  padding: 32px;
+}
+
+.tab-content h2 {
+  color: #333;
+  margin-bottom: 32px;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.tab-content h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  margin: 32px 0 16px 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.tab-content h3 mat-icon {
+  color: #00796b;
+}
+
+/* Prevention Sections */
+.prevention-section {
+  margin-bottom: 48px;
+}
+
+.section-description {
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.prevention-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.prevention-card {
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.prevention-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.prevention-card mat-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+}
+
+.card-icon.primary {
+  background: #4caf50;
+  color: white;
+}
+
+.card-icon.accent {
+  background: #ff9800;
+  color: white;
+}
+
+.card-icon.warn {
+  background: #f44336;
+  color: white;
+}
+
+.prevention-card mat-card-title {
+  color: #333;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.prevention-description {
+  color: #666;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.prevention-details {
+  list-style: none;
+  padding: 0;
+}
+
+.prevention-details li {
+  padding: 6px 0;
+  color: #555;
+  position: relative;
+  padding-left: 20px;
+  line-height: 1.4;
+}
+
+.prevention-details li::before {
+  content: "▸";
+  color: #00796b;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Infection Control */
+.infection-control-hierarchy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.control-level-card {
+  border-radius: 12px;
+  border-left: 4px solid;
+}
+
+.primary-border {
+  border-left-color: #2196f3;
+}
+
+.accent-border {
+  border-left-color: #ff9800;
+}
+
+.warn-border {
+  border-left-color: #f44336;
+}
+
+.level-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.level-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.primary-bg {
+  background: #2196f3;
+  color: white;
+}
+
+.accent-bg {
+  background: #ff9800;
+  color: white;
+}
+
+.warn-bg {
+  background: #f44336;
+  color: white;
+}
+
+.control-level-card mat-card-title {
+  color: #333;
+  font-weight: 600;
+}
+
+.measures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.measure-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.measure-item mat-icon {
+  color: #4caf50;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.measure-item span {
+  color: #555;
+  line-height: 1.4;
+}
+
+/* EPP Card */
+.epp-card {
+  border-radius: 12px;
+  border-left: 4px solid #9c27b0;
+  margin-top: 24px;
+}
+
+.epp-card mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  font-weight: 600;
+}
+
+.epp-card mat-card-title mat-icon {
+  color: #9c27b0;
+}
+
+.epp-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.epp-section h4 {
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.epp-section ul {
+  padding-left: 20px;
+}
+
+.epp-section li {
+  color: #555;
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+/* Public Health Strategies */
+.public-health-strategies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.strategy-card {
+  border-radius: 12px;
+  border-left: 4px solid #00796b;
+}
+
+.strategy-card mat-card-title {
+  color: #00796b;
+  font-weight: 600;
+}
+
+.strategy-card mat-card-subtitle {
+  color: #666;
+}
+
+.strategy-card h4 {
+  color: #333;
+  margin: 16px 0 8px 0;
+  font-weight: 600;
+}
+
+.strategy-card ul {
+  padding-left: 20px;
+}
+
+.strategy-card li {
+  color: #555;
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+/* Indicators */
+.indicators-section {
+  margin-bottom: 32px;
+}
+
+.indicators-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.indicator-card {
+  border-radius: 12px;
+  text-align: center;
+}
+
+.indicator-card h4 {
+  color: #333;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.indicator-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.info-row:nth-child(1) {
+  background: #e8f5e8;
+}
+
+.info-row:nth-child(2) {
+  background: #fff3e0;
+}
+
+.label {
+  font-weight: 600;
+  color: #333;
+}
+
+.value.target {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.value.current {
+  color: #ff9800;
+  font-weight: 600;
+}
+
+/* Vulnerable Populations */
+.vulnerable-populations {
+  margin-top: 24px;
+}
+
+.population-panel {
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+.panel-content {
+  padding: 16px 0;
+}
+
+.panel-content h4 {
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.panel-content ul {
+  padding-left: 20px;
+}
+
+.panel-content li {
+  color: #555;
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+/* Education Sections */
+.education-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.education-card {
+  border-radius: 12px;
+}
+
+.education-card mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  font-weight: 600;
+}
+
+.education-card mat-card-title mat-icon {
+  color: #00796b;
+}
+
+.education-content {
+  margin-bottom: 20px;
+}
+
+.education-content h4 {
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.education-content ul {
+  padding-left: 20px;
+}
+
+.education-content li {
+  color: #555;
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+.education-methods h4 {
+  color: #333;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.methods-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.method-badge {
+  background: #00796b;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Key Message Card */
+.key-message-card {
+  border-radius: 12px;
+  border-left: 4px solid #4caf50;
+  background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e8 100%);
+}
+
+.key-message-card mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  font-weight: 600;
+}
+
+.key-message-card mat-card-title mat-icon {
+  color: #4caf50;
+}
+
+.key-message {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.key-message p {
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.call-to-action p {
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.call-to-action ul {
+  padding-left: 20px;
+}
+
+.call-to-action li {
+  color: #555;
+  margin: 8px 0;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-section {
+    padding: 40px 0;
+  }
+  
+  .header-section h1 {
+    font-size: 2rem;
+  }
+  
+  .tab-content {
+    padding: 20px;
+  }
+  
+  .section-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+  
+  .prevention-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .measures-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .public-health-strategies {
+    grid-template-columns: 1fr;
+  }
+  
+  .indicators-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .epp-info {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,264 @@
+<!-- Header Section -->
+<section class="header-section">
+  <div class="container">
+    <div class="header-content">
+      <mat-icon class="section-icon">shield</mat-icon>
+      <h1>Prevención de la Tuberculosis</h1>
+      <p>Estrategias de prevención, control de infecciones y salud pública</p>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section class="main-content">
+  <div class="container">
+    <mat-tab-group class="content-tabs" animationDuration="300ms">
+      
+      <!-- Tab: Medidas de Prevención -->
+      <mat-tab label="Medidas de Prevención">
+        <div class="tab-content">
+          <h2>Niveles de Prevención</h2>
+          
+          <!-- Prevención Primaria -->
+          <div class="prevention-section">
+            <h3>
+              <mat-icon>security</mat-icon>
+              Prevención Primaria
+            </h3>
+            <p class="section-description">
+              Medidas dirigidas a prevenir la infección inicial por Mycobacterium tuberculosis
+            </p>
+            
+            <div class="prevention-grid">
+              @for (medida of medidasPrevencion.primaria; track medida.titulo) {
+                <mat-card class="prevention-card">
+                  <mat-card-header>
+                    <div class="card-icon primary">
+                      <mat-icon>{{ medida.icono }}</mat-icon>
+                    </div>
+                    <mat-card-title>{{ medida.titulo }}</mat-card-title>
+                  </mat-card-header>
+                  <mat-card-content>
+                    <p class="prevention-description">{{ medida.descripcion }}</p>
+                    <ul class="prevention-details">
+                      @for (detalle of medida.detalles; track detalle) {
+                        <li>{{ detalle }}</li>
+                      }
+                    </ul>
+                  </mat-card-content>
+                </mat-card>
+              }
+            </div>
+          </div>
+
+          <!-- Prevención Secundaria -->
+          <div class="prevention-section">
+            <h3>
+              <mat-icon>search</mat-icon>
+              Prevención Secundaria
+            </h3>
+            <p class="section-description">
+              Detección temprana de infección latente y prevención de progresión a enfermedad activa
+            </p>
+            
+            <div class="prevention-grid">
+              @for (medida of medidasPrevencion.secundaria; track medida.titulo) {
+                <mat-card class="prevention-card">
+                  <mat-card-header>
+                    <div class="card-icon accent">
+                      <mat-icon>{{ medida.icono }}</mat-icon>
+                    </div>
+                    <mat-card-title>{{ medida.titulo }}</mat-card-title>
+                  </mat-card-header>
+                  <mat-card-content>
+                    <p class="prevention-description">{{ medida.descripcion }}</p>
+                    <ul class="prevention-details">
+                      @for (detalle of medida.detalles; track detalle) {
+                        <li>{{ detalle }}</li>
+                      }
+                    </ul>
+                  </mat-card-content>
+                </mat-card>
+              }
+            </div>
+          </div>
+
+          <!-- Prevención Terciaria -->
+          <div class="prevention-section">
+            <h3>
+              <mat-icon>healing</mat-icon>
+              Prevención Terciaria
+            </h3>
+            <p class="section-description">
+              Prevención de complicaciones, recaídas y transmisión en casos activos
+            </p>
+            
+            <div class="prevention-grid">
+              @for (medida of medidasPrevencion.terciaria; track medida.titulo) {
+                <mat-card class="prevention-card">
+                  <mat-card-header>
+                    <div class="card-icon warn">
+                      <mat-icon>{{ medida.icono }}</mat-icon>
+                    </div>
+                    <mat-card-title>{{ medida.titulo }}</mat-card-title>
+                  </mat-card-header>
+                  <mat-card-content>
+                    <p class="prevention-description">{{ medida.descripcion }}</p>
+                    <ul class="prevention-details">
+                      @for (detalle of medida.detalles; track detalle) {
+                        <li>{{ detalle }}</li>
+                      }
+                    </ul>
+                  </mat-card-content>
+                </mat-card>
+              }
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Tab: Control de Infecciones -->
+      <mat-tab label="Control de Infecciones">
+        <div class="tab-content">
+          <h2>Medidas de Control de Infecciones Hospitalarias</h2>
+          <p>Jerarquía de controles para prevenir la transmisión nosocomial de tuberculosis</p>
+          
+          <div class="infection-control-hierarchy">
+            @for (nivel of controlInfecciones; track nivel.nivel) {
+              <mat-card class="control-level-card" [ngClass]="nivel.color + '-border'">
+                <mat-card-header>
+                  <div class="level-header">
+                    <div class="level-icon" [ngClass]="nivel.color + '-bg'">
+                      <mat-icon>{{ nivel.icono }}</mat-icon>
+                    </div>
+                    <mat-card-title>{{ nivel.nivel }}</mat-card-title>
+                  </div>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="measures-grid">
+                    @for (medida of nivel.medidas; track medida) {
+                      <div class="measure-item">
+                        <mat-icon>check_circle</mat-icon>
+                        <span>{{ medida }}</span>
+                      </div>
+                    }
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+
+          <!-- Información adicional sobre EPP -->
+          <mat-card class="epp-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>masks</mat-icon>
+                Equipo de Protección Personal (EPP)
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="epp-info">
+                <div class="epp-section">
+                  <h4>Mascarillas N95/FFP2</h4>
+                  <ul>
+                    <li>Eficiencia de filtración ≥95% de partículas de 0.3 μm</li>
+                    <li>Ajuste hermético al rostro</li>
+                    <li>Prueba de ajuste anual obligatoria</li>
+                    <li>Reemplazo según protocolo institucional</li>
+                  </ul>
+                </div>
+                <div class="epp-section">
+                  <h4>Mascarillas Quirúrgicas para Pacientes</h4>
+                  <ul>
+                    <li>Reducen dispersión de gotitas respiratorias</li>
+                    <li>Uso obligatorio durante transporte</li>
+                    <li>Reemplazo cada 4 horas o cuando se humedezca</li>
+                    <li>Educación sobre uso correcto</li>
+                  </ul>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+
+      <!-- Tab: Salud Pública -->
+      <mat-tab label="Salud Pública">
+        <div class="tab-content">
+          <h2>Estrategias de Salud Pública</h2>
+          
+          <!-- Estrategias Globales -->
+          <div class="public-health-strategies">
+            @for (estrategia of saludPublica.estrategias; track estrategia.nombre) {
+              <mat-card class="strategy-card">
+                <mat-card-header>
+                  <mat-card-title>{{ estrategia.nombre }}</mat-card-title>
+                  <mat-card-subtitle>{{ estrategia.descripcion }}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                  <h4>Componentes:</h4>
+                  <ul>
+                    @for (componente of estrategia.componentes; track componente) {
+                      <li>{{ componente }}</li>
+                    }
+                  </ul>
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+
+          <!-- Indicadores de Control -->
+          <h3>Indicadores de Control de TB</h3>
+          <div class="indicators-section">
+            <div class="indicators-grid">
+              @for (indicador of saludPublica.indicadores; track indicador.indicador) {
+                <mat-card class="indicator-card">
+                  <mat-card-content>
+                    <h4>{{ indicador.indicador }}</h4>
+                    <div class="indicator-info">
+                      <div class="info-row">
+                        <span class="label">Meta:</span>
+                        <span class="value target">{{ indicador.meta }}</span>
+                      </div>
+                      <div class="info-row">
+                        <span class="label">Situación Actual:</span>
+                        <span class="value current">{{ indicador.situacion }}</span>
+                      </div>
+                    </div>
+                  </mat-card-content>
+                </mat-card>
+              }
+            </div>
+          </div>
+
+          <!-- Poblaciones Vulnerables -->
+          <h3>Manejo de Poblaciones Vulnerables</h3>
+          <div class="vulnerable-populations">
+            @for (poblacion of poblacionesVulnerables; track poblacion.grupo) {
+              <mat-expansion-panel class="population-panel">
+                <mat-expansion-panel-header>
+                  <mat-panel-title>{{ poblacion.grupo }}</mat-panel-title>
+                  <mat-panel-description>
+                    Riesgo: {{ poblacion.riesgo }}
+                  </mat-panel-description>
+                </mat-expansion-panel-header>
+                
+                <div class="panel-content">
+                  <h4>Intervenciones Específicas:</h4>
+                  <ul>
+                    @for (intervencion of poblacion.intervenciones; track intervencion) {
+                      <li>{{ intervencion }}</li>
+                    }
+                  </ul>
+                </div>
+              </mat-expansion-panel>
+            }
+          </div>
+        </div>
+      </mat-tab>
+
+
+
+    </mat-tab-group>
+  </div>
+</section>

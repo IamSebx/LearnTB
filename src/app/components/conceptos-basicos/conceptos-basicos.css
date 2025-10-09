@@ -1,0 +1,315 @@
+/* Header Section */
+.header-section {
+  background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+}
+
+.header-section h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.header-section p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Main Content */
+.main-content {
+  padding: 40px 0;
+  background: #f8f9fa;
+}
+
+.content-tabs {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+
+.tab-content {
+  padding: 32px;
+}
+
+.tab-content h2 {
+  color: #333;
+  margin-bottom: 32px;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* Concepts Grid */
+.concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.concept-card {
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.concept-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.concept-card mat-card-title {
+  color: #1976d2;
+  font-weight: 600;
+}
+
+.description {
+  color: #666;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.details-list {
+  list-style: none;
+  padding: 0;
+}
+
+.details-list li {
+  padding: 6px 0;
+  color: #555;
+  position: relative;
+  padding-left: 20px;
+}
+
+.details-list li::before {
+  content: "•";
+  color: #4caf50;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Symptoms Section */
+.symptoms-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+.symptoms-card {
+  border-radius: 12px;
+}
+
+.symptom-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.symptom-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.symptom-icon.pulmonary {
+  color: #f44336;
+}
+
+.symptom-icon.systemic {
+  color: #ff9800;
+}
+
+.symptoms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.symptom-item h4 {
+  color: #333;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.symptom-item p {
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Risk Factors */
+.risk-factors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.risk-card {
+  border-radius: 12px;
+}
+
+.risk-card mat-card-title {
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+.risk-list {
+  list-style: none;
+  padding: 0;
+}
+
+.risk-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  color: #555;
+}
+
+.risk-list mat-icon {
+  color: #4caf50;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* Diagnostic Accordion */
+.diagnostic-accordion {
+  margin-top: 16px;
+}
+
+.diagnostic-accordion mat-expansion-panel {
+  margin-bottom: 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.diagnostic-accordion mat-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.diagnostic-accordion mat-panel-title mat-icon {
+  color: #1976d2;
+}
+
+.diagnostic-list {
+  list-style: none;
+  padding: 16px 0 0 0;
+  margin: 0;
+}
+
+.diagnostic-list li {
+  padding: 8px 0;
+  color: #555;
+  position: relative;
+  padding-left: 20px;
+}
+
+.diagnostic-list li::before {
+  content: "▸";
+  color: #1976d2;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Epidemiology Section */
+.epidemiology-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+.epi-card {
+  border-radius: 12px;
+}
+
+.epi-card mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  font-weight: 600;
+}
+
+.epi-card mat-card-title mat-icon {
+  color: #1976d2;
+}
+
+.epi-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.stat-label {
+  font-weight: 600;
+  color: #333;
+}
+
+.stat-value {
+  color: #1976d2;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-section {
+    padding: 40px 0;
+  }
+  
+  .header-section h1 {
+    font-size: 2rem;
+  }
+  
+  .tab-content {
+    padding: 20px;
+  }
+  
+  .concepts-grid,
+  .symptoms-section,
+  .risk-factors-grid,
+  .epidemiology-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+}

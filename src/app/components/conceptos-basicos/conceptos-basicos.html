@@ -1,0 +1,183 @@
+<!-- Header Section -->
+<section class="header-section">
+  <div class="container">
+    <div class="header-content">
+      <mat-icon class="section-icon">school</mat-icon>
+      <h1>Conceptos Básicos de Tuberculosis</h1>
+      <p>Fundamentos esenciales para profesionales de la salud</p>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content with Tabs -->
+<section class="main-content">
+  <div class="container">
+    <mat-tab-group class="content-tabs" animationDuration="300ms">
+      
+      <!-- Tab: Definiciones Clave -->
+      <mat-tab label="Definiciones Clave">
+        <div class="tab-content">
+          <h2>Conceptos Fundamentales</h2>
+          <div class="concepts-grid">
+            @for (concepto of conceptosClave; track concepto.titulo) {
+              <mat-card class="concept-card">
+                <mat-card-header>
+                  <mat-card-title>{{ concepto.titulo }}</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <p class="description">{{ concepto.descripcion }}</p>
+                  <ul class="details-list">
+                    @for (detalle of concepto.detalles; track detalle) {
+                      <li>{{ detalle }}</li>
+                    }
+                  </ul>
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Tab: Sintomatología -->
+      <mat-tab label="Sintomatología">
+        <div class="tab-content">
+          <h2>Manifestaciones Clínicas</h2>
+          
+          <div class="symptoms-section">
+            <mat-card class="symptoms-card">
+              <mat-card-header>
+                <div class="symptom-header">
+                  <mat-icon class="symptom-icon pulmonary">lungs</mat-icon>
+                  <mat-card-title>Síntomas Pulmonares</mat-card-title>
+                </div>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="symptoms-list">
+                  @for (sintoma of sintomas.pulmonares; track sintoma.sintoma) {
+                    <div class="symptom-item">
+                      <h4>{{ sintoma.sintoma }}</h4>
+                      <p>{{ sintoma.descripcion }}</p>
+                    </div>
+                  }
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <mat-card class="symptoms-card">
+              <mat-card-header>
+                <div class="symptom-header">
+                  <mat-icon class="symptom-icon systemic">thermostat</mat-icon>
+                  <mat-card-title>Síntomas Sistémicos</mat-card-title>
+                </div>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="symptoms-list">
+                  @for (sintoma of sintomas.sistemicos; track sintoma.sintoma) {
+                    <div class="symptom-item">
+                      <h4>{{ sintoma.sintoma }}</h4>
+                      <p>{{ sintoma.descripcion }}</p>
+                    </div>
+                  }
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Tab: Factores de Riesgo -->
+      <mat-tab label="Factores de Riesgo">
+        <div class="tab-content">
+          <h2>Factores de Riesgo para Tuberculosis</h2>
+          <div class="risk-factors-grid">
+            @for (categoria of factoresRiesgo; track categoria.categoria) {
+              <mat-card class="risk-card">
+                <mat-card-header>
+                  <mat-card-title>{{ categoria.categoria }}</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <ul class="risk-list">
+                    @for (factor of categoria.factores; track factor) {
+                      <li>
+                        <mat-icon>check_circle</mat-icon>
+                        {{ factor }}
+                      </li>
+                    }
+                  </ul>
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Tab: Diagnóstico -->
+      <mat-tab label="Diagnóstico">
+        <div class="tab-content">
+          <h2>Métodos Diagnósticos</h2>
+          
+          <mat-accordion class="diagnostic-accordion">
+            <mat-expansion-panel>
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <mat-icon>medical_information</mat-icon>
+                  Evaluación Clínica
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <ul class="diagnostic-list">
+                @for (metodo of diagnostico.clinico; track metodo) {
+                  <li>{{ metodo }}</li>
+                }
+              </ul>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel>
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <mat-icon>biotech</mat-icon>
+                  Estudios de Laboratorio
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <ul class="diagnostic-list">
+                @for (metodo of diagnostico.laboratorio; track metodo) {
+                  <li>{{ metodo }}</li>
+                }
+              </ul>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel>
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <mat-icon>medical_services</mat-icon>
+                  Estudios de Imagen
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <ul class="diagnostic-list">
+                @for (metodo of diagnostico.imagenologia; track metodo) {
+                  <li>{{ metodo }}</li>
+                }
+              </ul>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel>
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <mat-icon>science</mat-icon>
+                  Histopatología
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <ul class="diagnostic-list">
+                @for (metodo of diagnostico.histopatologia; track metodo) {
+                  <li>{{ metodo }}</li>
+                }
+              </ul>
+            </mat-expansion-panel>
+          </mat-accordion>
+        </div>
+      </mat-tab>
+
+
+
+    </mat-tab-group>
+  </div>
+</section>

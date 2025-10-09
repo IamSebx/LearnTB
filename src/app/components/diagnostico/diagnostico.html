@@ -1,0 +1,144 @@
+<!-- Header Section -->
+<section class="header-section">
+  <div class="container">
+    <div class="header-content">
+      <mat-icon class="section-icon">psychology</mat-icon>
+      <h1>Diagnóstico con Inteligencia Artificial</h1>
+      <p>Análisis de radiografías de tórax utilizando Inteligencia Artificial</p>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section class="main-content">
+  <div class="container">
+    <mat-tab-group class="content-tabs" animationDuration="300ms">
+      
+      <!-- Tab: Interfaz de Diagnóstico -->
+      <mat-tab label="Diagnóstico IA">
+        <div class="tab-content">
+          <div class="diagnostic-interface">
+            
+            <!-- Instrucciones -->
+            <mat-card class="instructions-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>info</mat-icon>
+                  Instrucciones de Uso
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <p>Esta herramienta utiliza un modelo de Inteligencia Artificial entrenado específicamente para detectar signos de tuberculosis en radiografías de tórax. Sigue los pasos a continuación para obtener un análisis.</p>
+                <div class="warning-box">
+                  <mat-icon>warning</mat-icon>
+                  <span><strong>Importante:</strong> Esta herramienta es solo para fines educativos y de apoyo. No reemplaza el diagnóstico médico profesional.</span>
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <!-- Gradio Interface -->
+            <mat-card class="gradio-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>medical_services</mat-icon>
+                  Interfaz de Análisis
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                @if (!isGradioLoaded) {
+                  <div class="loading-container">
+                    <div class="loading-spinner">
+                      <mat-icon>hourglass_empty</mat-icon>
+                    </div>
+                    <p>Cargando interfaz de diagnóstico...</p>
+                    <p class="loading-text">Inicializando modelo de Inteligencia Artificial</p>
+                  </div>
+                } @else {
+                  <div class="gradio-container">
+                    <!-- Interfaz Gradio Integrada -->
+                    <div class="gradio-info">
+                      <p><strong>Modelo de Inteligencia Artificial para Diagnóstico de Tuberculosis</strong></p>
+                      <p>Carga una radiografía de tórax para obtener un análisis automatizado</p>
+                    </div>
+                    <iframe 
+                      #gradioFrame
+                      [src]="gradioUrl" 
+                      class="gradio-iframe"
+                      frameborder="0"
+                      scrolling="yes"
+                      allowfullscreen>
+                    </iframe>
+                    <!-- 
+                    Descomenta la siguiente línea y reemplaza con tu URL real de Gradio:
+                    <iframe #gradioFrame [src]="gradioUrl" class="gradio-iframe"></iframe>
+                    -->
+                  </div>
+                }
+              </mat-card-content>
+            </mat-card>
+
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Tab: Proceso de Diagnóstico -->
+      <mat-tab label="Proceso Diagnóstico">
+        <div class="tab-content">
+          <h2>Pasos para el Diagnóstico con IA</h2>
+          
+          <mat-vertical-stepper class="diagnostic-stepper" linear="false">
+            @for (step of diagnosticoSteps; track step.label; let i = $index) {
+              <mat-step>
+                <ng-template matStepLabel>{{ step.label }}</ng-template>
+                
+                <div class="step-content">
+                  <div class="step-header">
+                    <mat-icon class="step-icon">{{ step.icon }}</mat-icon>
+                    <h3>{{ step.label }}</h3>
+                  </div>
+                  
+                  <p class="step-description">{{ step.description }}</p>
+                  
+                  <ul class="step-details">
+                    @for (detail of step.details; track detail) {
+                      <li>{{ detail }}</li>
+                    }
+                  </ul>
+                </div>
+
+              </mat-step>
+            }
+          </mat-vertical-stepper>
+        </div>
+      </mat-tab>
+
+      <!-- Tab: Consideraciones Clínicas -->
+      <mat-tab label="Consideraciones Clínicas">
+        <div class="tab-content">
+          <h2>Interpretación y Limitaciones</h2>
+          
+          <div class="clinical-considerations">
+            @for (seccion of consideracionesClinicas; track seccion.titulo) {
+              <mat-card class="consideration-card">
+                <mat-card-header>
+                  <mat-card-title>{{ seccion.titulo }}</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <ul class="consideration-list">
+                    @for (punto of seccion.puntos; track punto) {
+                      <li>{{ punto }}</li>
+                    }
+                  </ul>
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+
+        </div>
+      </mat-tab>
+
+
+
+    </mat-tab-group>
+  </div>
+</section>

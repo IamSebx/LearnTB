@@ -1,0 +1,37 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <div class="header-content">
+    <div class="logo-section">
+      <a routerLink="/" class="logo-link">
+        <mat-icon class="logo-icon">medical_services</mat-icon>
+        <span class="app-title">LearnTB</span>
+      </a>
+    </div>
+    
+    <nav class="navigation">
+      <button mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon>home</mat-icon>
+        Inicio
+      </button>
+      <button mat-button routerLink="/conceptos-basicos" routerLinkActive="active">
+        <mat-icon>menu_book</mat-icon>
+        Conceptos Básicos
+      </button>
+      <button mat-button routerLink="/diagnostico" routerLinkActive="active">
+        <mat-icon>biotech</mat-icon>
+        Diagnóstico IA
+      </button>
+      <button mat-button routerLink="/tratamiento" routerLinkActive="active">
+        <mat-icon>medication</mat-icon>
+        Tratamiento
+      </button>
+      <button mat-button routerLink="/prevencion" routerLinkActive="active">
+        <mat-icon>health_and_safety</mat-icon>
+        Prevención
+      </button>
+      <button mat-button routerLink="/asistente-ia" routerLinkActive="active">
+        <mat-icon>chat</mat-icon>
+        Asistente IA
+      </button>
+    </nav>
+  </div>
+</mat-toolbar>
