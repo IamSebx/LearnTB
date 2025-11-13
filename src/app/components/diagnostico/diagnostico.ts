@@ -23,7 +23,7 @@ export class Diagnostico implements OnInit {
   
   constructor(private sanitizer: DomSanitizer) {
     // URL de tu aplicación Gradio para diagnóstico de tuberculosis
-    this.gradioUrl = this.sanitizer.bypassSecurityTrustResourceUrl('https://5d19621602fcbe72af.gradio.live/');
+    this.gradioUrl = this.sanitizer.bypassSecurityTrustResourceUrl('https://b3f3ef240f0a12b1f5.gradio.live/');
   }
 
   ngOnInit() {
